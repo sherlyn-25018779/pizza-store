@@ -1,13 +1,389 @@
-body {
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+*,
+*::before,
+*::after {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #2c3e35;
+  background-color: #f7f5f0;
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  background-image: radial-gradient(#e2ded4 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.container {
+  max-width: 100rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* *************** */
+/* MINIMALIST HEADER (NO BOX) */
+/* *************** */
+
+.header {
+  align-self: stretch;
+  text-align: center;
+  background: transparent;
+  padding: 2rem 2rem;
+  border: none;
+  box-shadow: none;
+}
+
+.header-badge {
+  display: inline-block;
+  background-color: #e6f4f1;
+  color: #2b7a78;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 0.6rem 1.4rem;
+  border-radius: 5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  color: #17252a;
+  text-transform: uppercase;
+  font-size: 5.2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+
+.header-subtitle {
+  font-size: 1.6rem;
+  color: #5c6b63;
+  font-weight: 400;
+}
+
+/* *************** */
+/* MINIMALIST CONTROLS (NO BOX) */
+/* *************** */
+
+.menu-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.menu-title-wrapper h2 {
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #2b7a78;
+  position: relative;
+  display: inline-block;
+}
+
+.menu-title-wrapper h2::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4rem;
+  height: 3px;
+  background-color: #3aafa9;
+  border-radius: 2px;
+}
+
+.controls-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 50rem;
+  padding: 1.4rem 2.2rem;
+  font-family: inherit;
+  font-size: 1.5rem;
+  border-radius: 5rem;
+  border: 2px solid #e2ded4;
+  background-color: #ffffff;
+  color: #2c3e35;
+  outline: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(43, 122, 120, 0.03);
+}
+
+.search-input:focus {
+  border-color: #3aafa9;
+  box-shadow: 0 0 15px rgba(58, 175, 169, 0.15);
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 0.8rem 1.8rem;
+  border-radius: 5rem;
+  border: 1px solid #e2ded4;
+  background-color: #ffffff;
+  color: #5c6b63;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(43, 122, 120, 0.02);
+}
+
+.filter-btn:hover {
+  border-color: #3aafa9;
+  color: #2b7a78;
+}
+
+.filter-btn.active {
+  background-color: #2b7a78;
+  color: #ffffff;
+  border-color: #2b7a78;
+  box-shadow: 0 4px 12px rgba(43, 122, 120, 0.2);
+}
+
+/* *************** */
+/* BENTO GRID PIZZA CARDS */
+/* *************** */
+
+.pizzas-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(30rem, 1fr));
+  gap: 2.4rem;
+  width: 100%;
+}
+
+.pizza-card {
+  background-color: #ffffff;
+  border-radius: 2rem;
+  border: 1px solid #e2ded4;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(43, 122, 120, 0.04);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(43, 122, 120, 0.1);
+}
+
+.pizza-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 20rem;
+  overflow: hidden;
+}
+
+.pizza-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.pizza-card:hover .pizza-img-wrapper img {
+  transform: scale(1.05);
+}
+
+.pizza-tag {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  background: rgba(23, 37, 42, 0.75);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 5rem;
+  text-transform: uppercase;
+}
+
+.pizza-content {
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex: 1;
+}
+
+.pizza-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pizza-header h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #17252a;
+  line-height: 1.3;
+}
+
+.fav-btn {
+  background: #f7f5f0;
+  border: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.fav-btn:hover {
+  transform: scale(1.1);
+  background: #e2ded4;
+}
+
+.pizza-content p {
+  font-size: 1.3rem;
+  color: #5c6b63;
+  line-height: 1.5;
+  margin-bottom: auto;
+}
+
+.pizza-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #f2efea;
+}
+
+.pizza-price {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2b7a78;
+}
+
+.pizza-card.sold-out {
+  opacity: 0.6;
+}
+
+.pizza-card.sold-out img {
+  filter: grayscale(100%);
+}
+
+.pizza-card.sold-out .pizza-price {
+  color: #9ab0a5;
+}
+
+/* *************** */
+/* FOOTER BAR */
+/* *************** */
+
+.footer-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.order-box {
+  width: 100%;
+  max-width: 60rem;
+  background: #ffffff;
+  padding: 2.4rem 3rem;
+  border-radius: 1.8rem;
+  border: 1px solid #e2ded4;
+  box-shadow: 0 10px 30px rgba(43, 122, 120, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.order-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status-dot {
+  width: 1rem;
+  height: 1rem;
+  background-color: #2ecc71;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(46, 204, 113, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+}
+
+.order-box p {
+  color: #2c3e35;
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+.btn {
+  font-family: inherit;
+  border: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background-color: #2b7a78;
+  color: #ffffff;
+  padding: 1.2rem 3.6rem;
+  border-radius: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(43, 122, 120, 0.3);
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn:hover {
+  background-color: #3aafa9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(43, 122, 120, 0.4);
+}
+
+.no-results {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: #6c7c73;
+  text-align: center;
+  padding: 3rem;
 }
