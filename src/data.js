@@ -6,6 +6,7 @@ export const pizzaData = [
     photoName: "pizzas/focaccia.jpg",
     soldOut: false,
     category: "vegetarian",
+    badge: "Classic",
   },
   {
     name: "Pizza Margherita",
@@ -14,6 +15,7 @@ export const pizzaData = [
     photoName: "pizzas/margherita.jpg",
     soldOut: false,
     category: "vegetarian",
+    badge: "Chef's Pick",
   },
   {
     name: "Pizza Spinaci",
@@ -22,6 +24,7 @@ export const pizzaData = [
     photoName: "pizzas/spinaci.jpg",
     soldOut: false,
     category: "vegetarian",
+    badge: "Fresh",
   },
   {
     name: "Pizza Funghi",
@@ -38,6 +41,7 @@ export const pizzaData = [
     photoName: "pizzas/salamino.jpg",
     soldOut: true,
     category: "meat",
+    badge: "Spicy",
   },
   {
     name: "Pizza Prosciutto",
@@ -46,5 +50,6 @@ export const pizzaData = [
     photoName: "pizzas/prosciutto.jpg",
     soldOut: false,
     category: "meat",
+    badge: "Artisan",
   },
 ];
